@@ -89,6 +89,42 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .fctl{position:absolute;left:14px;right:14px;bottom:26px;display:flex;gap:8px;z-index:5}
 .fctl button{flex:1;min-height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:600;font-size:14px}
 .dim{position:absolute;inset:0;background:rgba(0,0,0,.45);pointer-events:none;display:none;z-index:4}
+/* per-app simulated feeds */
+.feed.light{background:#fff;color:var(--ink)}
+.feed.light .fbar .pill{background:#EEF0F2}
+.fbar .pill{white-space:nowrap;font-size:12.5px}
+.feed.light.paused .bl,.feed.light.paused .rn{padding-top:184px}
+.feed.light .fctl button{background:#EEF0F2;color:var(--ink)}
+.feed.light .fctl{bottom:0;left:0;right:0;padding:8px 14px 18px;background:#fff;box-shadow:0 -1px 0 #EEE}
+.bl{position:absolute;inset:0;overflow:auto;padding:136px 14px 90px;background:#fff}
+.bl-tabs{display:flex;gap:18px;font-size:15px;color:#61666D;margin-bottom:10px}.bl-tabs .on{color:#FB7299;font-weight:700;border-bottom:3px solid #FB7299;padding-bottom:4px}
+.bl-player{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}.bl-player svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.dm{position:absolute;inset:0;overflow:hidden;pointer-events:none}.dm span{position:absolute;left:100%;white-space:nowrap;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 2px #000;animation:dm 7s linear infinite}
+@keyframes dm{to{transform:translateX(-560px)}}
+.bl-pbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.3)}.bl-pbar i{display:block;height:100%;width:40%;background:#FB7299}
+.bl-info h3{font-family:Inter,'PingFang SC',sans-serif;font-size:16px;font-weight:600;margin:10px 0 4px;line-height:1.35}
+.bl-meta{font-size:12px;color:#9499A0}
+.bl-up{display:flex;align-items:center;gap:10px;margin:12px 0}.bl-av{width:38px;height:38px;border-radius:50%;overflow:hidden}.bl-av svg{width:100%;height:100%}
+.bl-follow{background:#FB7299;color:#fff;border-radius:6px;padding:5px 12px;font-size:13px;font-weight:600}
+.bl-acts{display:flex;justify-content:space-around;color:#61666D;padding:6px 0;border-bottom:1px solid #EEE}.bl-acts span{display:flex;flex-direction:column;align-items:center;gap:2px}.bl-acts em{font-style:normal;font-size:12px}
+.bl-next{display:flex;gap:10px;margin-bottom:10px;font-size:13px}.bl-th{position:relative;width:128px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;flex:none}.bl-th svg{position:absolute;inset:0;width:100%;height:100%}
+.rn{position:absolute;inset:0;overflow:auto;padding:136px 0 140px;background:#fff}
+.rn-head{display:flex;align-items:center;gap:10px;padding:0 14px 10px}.rn-av{width:34px;height:34px;border-radius:50%;overflow:hidden}.rn-av svg{width:100%;height:100%}
+.rn-follow{border:1.5px solid #FF2442;color:#FF2442;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:600}
+.rn-img{position:relative;aspect-ratio:3/4;max-height:330px;width:100%;overflow:hidden;background:#eee}.rn-img svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.rn-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px}.rn-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6)}.rn-dots i.on{background:#FF2442}
+.rn-body{padding:12px 16px}.rn-body h3{font-family:Inter,'PingFang SC',sans-serif;font-size:17px;font-weight:700;margin-bottom:6px}.rn-body p{margin:0 0 6px;font-size:14.5px;line-height:1.5}
+.rn-tags{color:#13386C}.rn-date{font-size:12px;color:#999}
+.rn-bar{position:absolute;left:0;right:0;bottom:70px;background:#fff;border-top:1px solid #EEE;display:flex;align-items:center;gap:12px;padding:8px 14px;font-size:13px;color:#333}
+.rn-bar span{display:flex;align-items:center;gap:3px}.rn-bar svg{width:22px;height:22px}.rn-say{flex:1;background:#F4F4F4;border-radius:99px;padding:7px 12px;color:#999}
+.ig-top{position:absolute;top:96px;left:16px;z-index:3;font-size:22px}.ig-top b{font-family:Inter,sans-serif}
+.ig-who{position:relative;z-index:1;display:flex;align-items:center;gap:8px;font-size:14px}.ig-av{width:32px;height:32px;border-radius:50%;overflow:hidden;border:1.5px solid #fff}.ig-av svg{width:100%;height:100%}
+.ig-follow{border:1.5px solid rgba(255,255,255,.8);border-radius:8px;padding:3px 10px;font-size:13px;font-weight:600}
+.yt-sub{background:#fff;color:#0F0F0F;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.ig-side svg,.yt-side svg{width:28px;height:28px}.side>div.ig-aud{width:30px!important;height:30px!important;border-radius:7px;overflow:hidden;border:2px solid #fff}.ig-aud svg{width:100%;height:100%}
+.yt-c{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}.yt-c svg{width:24px;height:24px}
+.yt-bar i{background:#FF0033!important}
+@media (prefers-reduced-motion:reduce){.dm span{animation:none;left:10px}}
 /* sheet */
 .veil{position:absolute;inset:0;background:rgba(10,10,14,.55);z-index:30;display:none;align-items:flex-end}
 .veil.on{display:flex}
@@ -154,13 +190,13 @@ input[type=range]{width:100%;accent-color:var(--blue)}
   <div class="box"><div class="between"><b>Language</b><div class="seg" style="width:170px" id="railLang"><button data-l="en">English</button><button data-l="zh">中文</button></div></div></div>
   <div class="box">
    <b>Try a scenario</b>
-   <button class="btn" data-go="demotiktok">Open TikTok during study time</button>
+   <button class="btn" data-go="demotiktok">Open a video app during study time</button>
    <button class="btn ghost" data-go="startfocus">Start a study session</button>
    <button class="btn line" data-go="reset">Reset demo</button>
   </div>
   <div class="box">
    <div class="between"><b>Demo speed</b><div class="seg" style="width:170px" id="speedSeg"><button data-speed="1" class="on">1 min = 1 s</button><button data-speed="60">Real</button></div></div>
-   <small>Time only moves while a video app or a timer is running. Everything is simulated: the prototype cannot see real apps, block your phone, or save real TikTok videos.</small>
+   <small>Time only moves while a video app or a timer is running. Everything is simulated: the prototype cannot see real apps, block your phone, or save real videos.</small>
   </div>
  </aside>
 
@@ -219,7 +255,7 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const simDate=()=>new Date(T0.getTime()+S.now*6e4);
 const fresh=()=>({
  now:realNow(), speed:1, tab:'home',
- plan:null,
+ plan:null, app:'TikTok',
  saved:[],
  set:{vib:true,snd:false,mus:false,txt:false,when:'both',after:15,strength:'pause',pauseSec:5,bed:true,track:true},
  today:{opens:0,scroll:0,study:0,sessions:0}, streak:0, rung:0, weekWins:0,
@@ -247,7 +283,7 @@ function step(){ // one simulated minute per tick in demo mode; in real mode one
  S.now+=dm; $('#clock').textContent=hm(S.now%1440);
  if(S.view==='feed'){S.feed.mins+=dm;S.today.scroll+=dm;renderFeedBar();if(!(S.session&&S.session.kind==='break'))checkReminder()}
  if(S.session&&S.session.peeking&&S.view==='feed'){S.session.peeking-=dm;if(S.session.peeking<=0){S.session.peeking=0;ACT.resume();toast('2 minutes are up. Back to study.');return}}
- if(S.session){const sp=S.session.kind==='study'&&S.view!=='focus'; // study time stops counting while you are away from the focus screen
+ if(S.session){const sp=S.session.kind==='study'&&(S.view!=='focus'||$('#veil').classList.contains('on')); // study time stops counting while you are away from the focus screen
   if(!sp){S.session.left-=dm; if(S.session.kind==='study')S.today.study+=dm; renderTimer(); if(S.session.left<=0)endSession()}}
 }
 
@@ -298,7 +334,7 @@ const remindAfter=()=>dueSoon()?Math.min(10,S.set.after):S.set.after;
 function dueText(){const d=dueHours();if(d==null)return'';if(d<0)return'Deadline passed';const D=Math.floor(d/24),H=Math.floor(d%24);return D?`${D} day${D===1?'':'s'} ${H} h`:`${H} h`}
 function renderHome(){
  const p=S.plan,d=simDate(),h=d.getHours();
- const title=h>=17||h<4?'Tonight':'Today';
+ const title=dayWord();navLabel();
  const dateTxt=d.toLocaleDateString(LANG==='zh'?'zh-CN':'en-GB',{weekday:'long',day:'numeric',month:'long'});
  const planCard=p?`<div class="card">
   <div class="between"><div class="lab">Study plan</div><button class="mini" data-act="editplan">Edit</button></div>
@@ -315,7 +351,7 @@ function renderHome(){
   <button class="btn" data-act="editplan">Create a study plan</button></div>`;
  $('#v-home').innerHTML=`
  <div class="row" style="gap:8px;margin:2px 0 10px">${LOGO}<b style="font-family:'Space Grotesk',Inter,'PingFang SC',system-ui,sans-serif;font-size:17px">SaveForLater</b>${langPill()}</div>
- <div class="hero"><div class="sub" style="color:#C9D1FF">${dateTxt}</div><div class="between"><h2 style="font-size:32px;color:#fff">${title}</h2>${S.streak?`<span class="chip" style="background:rgba(255,255,255,.18);color:#fff">${S.streak}-day streak</span>`:''}</div>${quoteHTML()}<div style="color:#DCE2FF;font-size:13px;margin-top:8px">${p?(inWindow()?'Your study window is open now.':'Next study window: '+p.start+'–'+p.end):'Plan once. We step in only when you ask us to.'}</div><svg class="hero-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#fff" opacity=".08"/><circle cx="60" cy="60" r="38" fill="#fff" opacity=".1"/><path d="M48 34h24v52l-12-9-12 9z" fill="#fff" opacity=".9"/></svg></div>
+ <div class="hero"><div class="sub" style="color:#C9D1FF">${dateTxt}</div><div class="between"><h2 style="font-size:32px;color:#fff">${title}</h2>${S.streak?`<span class="chip" style="position:relative;z-index:2;background:#F2B233;color:#3A2500;font-size:13.5px;padding:6px 12px;box-shadow:0 4px 10px rgba(0,0,0,.18)">🔥 ${S.streak}-day streak</span>`:''}</div>${quoteHTML()}<div style="color:#DCE2FF;font-size:13px;margin-top:8px">${p?(inWindow()?'Your study window is open now.':'Next study window: '+p.start+'–'+p.end):'Plan once. We step in only when you ask us to.'}</div></div>
  ${planCard}
  <div class="card"><div class="between"><div><div class="lab">${title} so far</div><div class="big">${Math.round(S.today.study)} min</div><div class="sub">studied · ${S.today.sessions} session${S.today.sessions===1?'':'s'}</div></div>${tree(S.today.study)}</div><div class="sub" style="font-size:13px">Every minute you study grows the plant.</div></div>
  ${p?ladderCard():''}
@@ -356,13 +392,13 @@ function renderPlan(){
  $('#planForm').onsubmit=e=>{e.preventDefault();if(!$('#pTask').value.trim()){toast('Add a study task first');$('#pTask').focus();return}
   const D=$('#pDueD').value,M=$('#pDueM').value,Y=$('#pDueY').value;if((D||M||Y)&&!(D&&M&&Y)){toast('Pick day, month and year');return}
   const start=$('#pStartH').value+':'+$('#pStartM').value,end=$('#pEndH').value+':'+$('#pEndM').value;if(start===end){toast('Start and end can’t be the same');return}
-  S.plan=S.plan||{};Object.assign(S.plan,{task:$('#pTask').value.trim(),goal:$('#pGoal').value.trim(),start,end,deadline:D?Y+'-'+M+'-'+D:'',dueTime:'23:59',study:+$('#pStudy').value,brk:+$('#pBrk').value,order:$('#pOrder .on').dataset.v,apps:$$('[name=app]:checked').map(x=>x.value)});toast(isNew?'Plan created':'Plan saved');go('home')};
+  S.plan=S.plan||{};Object.assign(S.plan,{task:$('#pTask').value.trim(),goal:$('#pGoal').value.trim(),start,end,deadline:D?Y+'-'+M+'-'+D:'',dueTime:'23:59',study:+$('#pStudy').value,brk:+$('#pBrk').value,order:$('#pOrder .on').dataset.v,apps:$$('[name=app]:checked').map(x=>x.value)});if(S.plan.apps.length&&!S.plan.apps.includes(S.app))S.app=S.plan.apps[0];toast(isNew?'Plan created':'Plan saved');go('home')};
 }
 /* ---------- SAVED (clipboard) ---------- */
 function renderSaved(){
  $('#v-saved').innerHTML=`
  <div class="top"><div><div class="sub">Your clipboard of videos</div><h2>Saved</h2></div></div>
- <div class="card"><div class="lab">Paste a link</div><form id="pasteForm" class="row"><input type="url" id="pasteUrl" placeholder="Paste a video link" style="flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font-size:16px"><button class="mini" style="min-height:46px">Add</button></form><div class="sub" style="font-size:13px;margin-top:6px">In TikTok, tap Share → Copy link, then paste it here.</div></div>
+ <div class="card"><div class="lab">Paste a link</div><form id="pasteForm" class="row"><input type="url" id="pasteUrl" placeholder="Paste a video link" style="flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font-size:16px"><button class="mini" style="min-height:46px">Add</button></form><div class="sub" style="font-size:13px;margin-top:6px">In the video app, tap Share → Copy link, then paste it here.</div></div>
  <div class="card">${S.saved.length?S.saved.map((v,i)=>`<div class="item"><div class="thumb">${scene(v.k??-1)}</div><div style="flex:1"><b style="font-size:15px">${esc(v.label)}</b><div class="url">${esc(v.url)}</div><div class="sub" style="font-size:12.5px">Saved ${esc(v.at)}</div><div class="row" style="margin-top:8px"><button class="mini" data-copy="${i}">Copy link</button><button class="mini" style="background:var(--paper);color:var(--mute)" data-del="${i}">Remove</button></div></div></div>`).join(''):'<div class="empty">Nothing saved yet. When a reminder comes, tap “Save this video” and it lands here.</div>'}</div>
  <div class="sub" style="text-align:center;font-size:13px">Nothing here autoplays. You decide when to watch.</div>`;
  $('#pasteForm').onsubmit=e=>{e.preventDefault();const u=$('#pasteUrl').value.trim();if(!u)return toast('Paste a link first');S.saved.unshift({label:'Pasted video',url:u,at:'today '+hm(S.now)});renderSaved();toast('Saved')};
@@ -415,36 +451,101 @@ function renderSettings(){
  strInfo();
 }
 /* ---------- FEED (simulated TikTok) ---------- */
+const APPS=['TikTok','Bilibili','RedNote','Instagram','YouTube Shorts'];
+const APPZH={TikTok:'抖音',Bilibili:'哔哩哔哩',RedNote:'小红书',Instagram:'Instagram','YouTube Shorts':'YouTube Shorts'};
+const inStudy=()=>!!(S.session&&S.session.kind==='study');
+const watched=()=>!!S.plan&&(inStudy()||S.plan.apps.includes(S.app)); // during a study session every video app counts
+function vurl(v){const id=v.t.slice(1),n=v.u.slice(-4);return {TikTok:v.u,Bilibili:'https://b23.tv/BV1'+n+id.slice(0,5),RedNote:'https://xhslink.com/a/'+id+n,Instagram:'https://www.instagram.com/reel/'+id+n,'YouTube Shorts':'https://youtube.com/shorts/'+id+n}[S.app]||v.u}
+function offerLock(){ // after the first video break in a study session, the student decides whether to lock the rest
+ const s=S.session;if(!s||s.kind!=='study'||!s.watchedOnce||s.lock||s.offered)return;s.offered=true;
+ setTimeout(()=>{if(S.view!=='focus'||!S.session)return;sheet(`<div class="sheet-ico" style="background:var(--blue3)"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><rect x="10" y="21" width="28" height="21" rx="5" fill="#2F4BD8"/><path d="M16 21v-6a8 8 0 0 1 16 0v6" stroke="#2F4BD8" stroke-width="4" fill="none"/><circle cx="24" cy="31" r="3" fill="#fff"/></svg></div>
+ <h3 style="font-size:23px;margin-bottom:6px">Welcome back</h3><p class="sub" style="margin:0 0 16px">Want to lock video apps for the rest of this session (${Math.ceil(s.left)} min)? It’s your choice. You can still take one 2-minute break or turn the lock off.</p>
+ <div class="stack"><button class="btn" data-act="lockrest">Lock them, help me focus</button><button class="btn line" data-act="nolock">No thanks, I’ve got this</button></div>`)},350);
+}
+function pickApp(){
+ const st=inStudy(),w=S.plan?S.plan.apps:[];
+ if(w.length===1){S.app=w[0];return openTikTok()} // one watched app: open it directly, no extra choice
+ const list=st?[...w,...APPS.filter(a=>!w.includes(a))]:(w.length?w:APPS);
+ sheet(`<h3 style="font-size:22px;margin-bottom:6px">Which app do you open?</h3><p class="sub" style="margin:0 0 14px">${st?'Your study timer is paused while you choose. Any video app you open now gets a reminder.':w.length?'These are the apps you chose to watch in your plan.':'You aren’t watching any apps, so none of them will remind you.'}</p><div class="stack">${list.map(a=>`<button type="button" class="opt" data-app="${a}"><span class="dot"></span>${a}</button>`).join('')}</div><button class="link" data-close>Cancel</button>`);
+ $$('#sheet [data-app]').forEach(b=>b.onclick=()=>{S.app=b.dataset.app;openTikTok()});
+}
+const dayWord=()=>{const h=simDate().getHours();return h>=17||h<4?'Tonight':'Today'};
+function navLabel(){const b=$('#nav [data-tab=home]');if(b&&b.lastChild&&b.lastChild.nodeType===3){const w=dayWord();b.lastChild.nodeValue=LANG==='zh'?ZH[w]:w}}
 function openTikTok(){
  closeSheet();S.today.opens++;
- const opening=S.set.track&&inWindow()&&!S.feed.skipped&&(S.set.when!=='scroll');
- if(S.session&&S.session.kind==='study'&&S.session.lock&&!S.session.peeking){return sheet(`<h3 style="font-size:22px;margin-bottom:8px">TikTok is locked</h3><p class="sub">You switched on Strict lock yourself before this session. It opens again when the timer ends (${Math.ceil(S.session.left)} min of study left).</p><div class="stack" style="margin-top:16px"><button class="btn" data-close>Back to study</button><button class="btn line" data-act="peek" ${S.session.peekUsed?'disabled':''}>${S.session.peekUsed?'2-minute break already used':'Open for 2 minutes (once)'}</button><button class="link" data-act="unlockask">Turn off the lock for this session</button></div>`)}
- if(opening&&S.set.strength!=='remind'){pauseScreen();return}
- if(opening){showFeed();setTimeout(()=>{alertUser();checkin('open')},500);return}
+ if(!watched()){showFeed();toast(S.plan?'TikTok isn’t on your watched list: no reminder'.replace('TikTok',S.app):'No study plan: no reminder');return}
+ const opening=S.set.track&&(inStudy()||inWindow())&&!S.feed.skipped&&(S.set.when!=='scroll');
+ if(S.session&&S.session.kind==='study'&&S.session.lock&&!S.session.peeking){return sheet(`<h3 style="font-size:22px;margin-bottom:8px">${S.app} is locked</h3><p class="sub">${S.session.lockedLater?'You chose to lock video apps when you came back from your last video.':'You switched on Strict lock yourself before this session.'} It opens again when the timer ends (${Math.ceil(S.session.left)} min of study left).</p><div class="stack" style="margin-top:16px"><button class="btn" data-close>Back to study</button><button class="btn line" data-act="peek" ${S.session.peekUsed?'disabled':''}>${S.session.peekUsed?'2-minute break already used':'Open for 2 minutes (once)'}</button><button class="link" data-act="unlockask">Turn off the lock for this session</button></div>`)}
+ const again=opening&&inStudy()&&S.session.watchedOnce; // second time in this session: longer pause + reminder right away
+ if(S.session&&inStudy())S.session.again=again;
+ if(opening&&S.set.strength!=='remind'){pauseScreen(again);return}
+ if(opening){showFeed();setTimeout(()=>{alertUser();checkin(again?'again':'open')},500);return}
  showFeed();
 }
-function pauseScreen(){
- show('pause',false);let n=S.set.pauseSec;
- const draw=()=>{$('#v-pause').innerHTML=`<div style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center"><div class="sub" style="color:#9EA2AD">Opening TikTok</div><div style="font-family:'Space Grotesk',Inter,'PingFang SC',system-ui,sans-serif;font-size:96px;font-weight:700">${n}</div><h2 style="font-size:24px">Your plan “${esc(S.plan.task)}” runs until ${S.plan.end}.</h2><p style="color:#C9CBD1;margin:0">Take a breath. Do you still want to watch now?</p><div class="stack" style="margin-top:20px">${studyPaused()?`<p style="color:#9FB0FF;margin:0;font-size:14px">Your study timer is paused while you decide.</p>`:''}<button class="btn" data-act="${studyPaused()?'resume':'startfocus'}">${studyPaused()?'Back to study':'Study instead'}</button><button class="btn" style="background:rgba(255,255,255,.14)" id="openAnyway" ${n>0?'disabled':''}>${n>0?'Open in '+n+' s':'Open TikTok'}</button></div></div>`;
-  const b=$('#openAnyway');if(b)b.onclick=()=>{clearInterval(t);showFeed()}};
+function pauseScreen(again){
+ show('pause',false);let n=again?Math.max(15,S.set.pauseSec):S.set.pauseSec;
+ const draw=()=>{$('#v-pause').innerHTML=`<div style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center"><div class="sub" style="color:#9EA2AD">Opening ${S.app}</div>${again?`<div class="chip warm" style="align-self:center">Second time this session · longer pause</div>`:''}<div style="font-family:'Space Grotesk',Inter,'PingFang SC',system-ui,sans-serif;font-size:96px;font-weight:700">${n}</div><h2 style="font-size:24px">Your plan “${esc(S.plan.task)}” runs until ${S.plan.end}.</h2><p style="color:#C9CBD1;margin:0">Take a breath. Do you still want to watch now?</p><div class="stack" style="margin-top:20px">${studyPaused()?`<p style="color:#9FB0FF;margin:0;font-size:14px">Your study timer is paused while you decide.</p>`:''}<button class="btn" data-act="${studyPaused()?'resume':'startfocus'}">${studyPaused()?'Back to study':'Study instead'}</button><button class="btn" style="background:rgba(255,255,255,.14)" id="openAnyway" ${n>0?'disabled':''}>${n>0?'Open in '+n+' s':'Open '+S.app}</button></div></div>`;
+  const b=$('#openAnyway');if(b)b.onclick=()=>{clearInterval(t);showFeed();if(again)setTimeout(()=>{alertUser();checkin('again')},500)}};
  draw();const t=setInterval(()=>{n--;if(S.view!=='pause'){clearInterval(t);return}draw();if(n<=0)clearInterval(t)},1000);
 }
-function showFeed(){S.feed.watching=true;show('feed',false);renderFeed()}
+function showFeed(){S.feed.watching=true;if(inStudy()&&!S.session.peeking)S.session.watchedOnce=true;show('feed',false);renderFeed()}
+/* ---------- SIMULATED APP FEEDS (one look per app) ---------- */
+const NOTE=['Only a kettle and 5 minutes. Perfect for exam week.','Me at 1 a.m. promising this is the last one.','He tried three times. Respect.','Which one is your favourite? Comment below.','Quiet, cosy and good coffee. Great for reading too.'];
+const TAGS=['#dormfood #quickmeal','#studentlife #relatable','#cats #funny','#football #goals','#Birmingham #cafe'];
+const DM=['2333','前方高能','one more then study','awsl','哈哈哈哈','study first!!','好家伙','来了来了'];
+const SV={
+ heart:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-8.8C1.6 7.8 3.8 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.4 0 5.6 3.3 4.2 6.7C19 15.6 12 20 12 20z"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/></svg>',
+ send:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+ more:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+ up:'<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M2 21h4V9H2zM22 10a2 2 0 0 0-2-2h-6.3l1-4.6V3a1.5 1.5 0 0 0-.4-1L13.2 1 7.6 6.6A2 2 0 0 0 7 8v11a2 2 0 0 0 2 2h9a2 2 0 0 0 1.8-1.2l3-7A2 2 0 0 0 23 12z"/></svg>',
+ down:'<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M22 3h-4v12h4zM2 14a2 2 0 0 0 2 2h6.3l-1 4.6V21a1.5 1.5 0 0 0 .4 1l1.1 1 5.6-5.6A2 2 0 0 0 17 16V5a2 2 0 0 0-2-2H6a2 2 0 0 0-1.8 1.2l-3 7A2 2 0 0 0 1 12z"/></svg>',
+ remix:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h11l-3-3M20 17H9l3 3M20 7v4M4 17v-4"/></svg>',
+ coin:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M12 9v7"/></svg>',
+ star:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>',
+ thumb:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11H3V10zM7 10l4-8a2 2 0 0 1 2 2v5h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 17.6 21H7"/></svg>',
+ share:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l7 7-7 7v-4c-5 0-8 1.5-11 5 1-5.5 4-10 11-11z"/></svg>'};
+const cnt=(i,a)=>a[i%a.length];
+function feedBody(v,i){
+ const k=i%VIDEOS.length,h=v.t.slice(1),av=scene((i+2)%VIDEOS.length);
+ const music=`<div class="music"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V6l12-3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="15" r="3"/></svg>original sound · ${h}</div>`;
+ if(S.app==='Bilibili')return `<div class="bl">
+  <div class="bl-tabs"><span>Live</span><span class="on">Recommended</span><span>Popular</span><span>Anime</span></div>
+  <div class="bl-player">${scene(k,'bg')}<div class="dm">${[0,1,2,3].map(j=>`<span style="top:${10+j*22}px;animation-delay:${-j*1.7}s">${DM[(i+j)%DM.length]}</span>`).join('')}</div><div class="bl-pbar"><i></i></div></div>
+  <div class="bl-info"><h3>${esc(v.d)}</h3><div class="bl-meta">${cnt(i,['12.3万','8,421','56.7万','3.2万','9,876'])} views · ${cnt(i,['2','5','1','3','6'])} days ago</div>
+  <div class="bl-up"><div class="bl-av">${av}</div><div style="flex:1"><b>${h}</b><div class="bl-meta">${cnt(i,['1.2万','3,456','25.8万','8.9万','6,012'])} followers</div></div><span class="bl-follow">+ Follow</span></div>
+  <div class="bl-acts"><span>${SV.thumb}<em>${cnt(i,['2.1万','684','4.5万','1.3万','902'])}</em></span><span>${SV.coin}<em>${cnt(i,['3,456','120','8,901','2,345','230'])}</em></span><span>${SV.star}<em>Favourite</em></span><span>${SV.share}<em>Share</em></span></div>
+  <div class="lab" style="margin:12px 0 6px">Up next</div>${[1,2].map(j=>`<div class="bl-next"><div class="bl-th">${scene((i+j)%VIDEOS.length,'bg')}</div><div><b>${esc(VIDEOS[(i+j)%VIDEOS.length].d)}</b><div class="bl-meta">${VIDEOS[(i+j)%VIDEOS.length].t.slice(1)}</div></div></div>`).join('')}</div></div>`;
+ if(S.app==='RedNote')return `<div class="rn">
+  <div class="rn-head"><div class="rn-av">${av}</div><b style="flex:1">${h}</b><span class="rn-follow">Follow</span>${SV.share}</div>
+  <div class="rn-img">${scene(k,'bg')}<div class="rn-dots"><i class="on"></i><i></i><i></i></div></div>
+  <div class="rn-body"><h3>${esc(v.d)}</h3><p>${esc(NOTE[k])}</p><p class="rn-tags">${TAGS[k]}</p><div class="rn-date">${cnt(i,['11-27','11-28','11-25','11-29','11-26'])} · Birmingham</div></div>
+  <div class="rn-bar"><span class="rn-say">Say something…</span><span>${SV.heart}${cnt(i,['2.1k','684','4.5k','1.3k','902'])}</span><span>${SV.star}${cnt(i,['856','97','1.2k','310','415'])}</span><span>${SV.chat}${cnt(i,['132','28','406','77','64'])}</span></div></div>`;
+ if(S.app==='Instagram')return `<div class="vid">${scene(k,'bg')}<div class="ig-who"><div class="ig-av">${av}</div><b>${h}</b><span class="ig-follow">Follow</span></div><p>${esc(v.d)}</p><div class="music">♫ ${h} · Original audio</div></div>
+  <div class="ig-top"><b>Reels</b></div>
+  <div class="side ig-side"><div>${SV.heart}${cnt(i,['24.1k','8.3k','51.2k','3.4k','17.6k'])}</div><div>${SV.chat}${cnt(i,['812','96','1,204','77','340'])}</div><div>${SV.send}</div><div>${SV.more}</div><div class="ig-aud">${av}</div></div>`;
+ if(S.app==='YouTube Shorts')return `<div class="vid">${scene(k,'bg')}<div class="ig-who"><div class="ig-av">${av}</div><b>@${h}</b><span class="yt-sub">Subscribe</span></div><p>${esc(v.d)}</p><div class="music">♫ ${h} · Original sound</div></div>
+  <div class="ig-top"><b>Shorts</b></div>
+  <div class="side yt-side"><div><span class="yt-c">${SV.up}</span>${cnt(i,['24K','8.3K','51K','3.4K','17K'])}</div><div><span class="yt-c">${SV.down}</span>Dislike</div><div><span class="yt-c">${SV.chat}</span>${cnt(i,['812','96','1.2K','77','340'])}</div><div><span class="yt-c">${SV.share}</span>Share</div><div><span class="yt-c">${SV.remix}</span>Remix</div></div><div class="vbar yt-bar"><i></i></div>`;
+ return `<div class="vid">${scene(k,'bg')}<h3>${v.t}</h3><p>${esc(v.d)}</p>${music}</div>
+ <div class="side"><div class="av">${av}</div><div>${ICON.heart}${[24,8,51,3,17][i%5]}.${i%9}k</div><div>${ICON.chat}${[812,96,1204,77,340][i%5]}</div><div>${ICON.save}Save</div><div>${ICON.share}Share</div><span class="disc"></span></div><div class="vbar"><i></i></div>`;
+}
 function renderFeed(){
- const v=VIDEOS[S.feed.i%VIDEOS.length];
- $('#v-feed').innerHTML=`<div class="vid">${scene(S.feed.i%VIDEOS.length,'bg')}<h3>${v.t}</h3><p>${esc(v.d)}</p><div class="music"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V6l12-3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="15" r="3"/></svg>original sound · ${v.t.slice(1)}</div></div>
- <div class="side"><div class="av">${scene((S.feed.i+2)%VIDEOS.length)}</div><div>${ICON.heart}${[24,8,51,3,17][S.feed.i%5]}.${S.feed.i%9}k</div><div>${ICON.chat}${[812,96,1204,77,340][S.feed.i%5]}</div><div>${ICON.save}Save</div><div>${ICON.share}Share</div><span class="disc"></span></div><div class="vbar"><i></i></div>
- <div class="fbar"><button class="pill" data-act="leavefeed" style="border:0;color:#fff">${studyPaused()?'‹ Back to study':'‹ Home'}</button><span class="pill" id="fmins"></span></div>${studyPaused()?`<div style="position:absolute;top:140px;left:50%;transform:translateX(-50%);z-index:5;background:var(--warm);color:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap">${S.session.peeking?'Lock break · 2 min':'Study paused · '+Math.ceil(S.session.left)+' min left'}</div>`:''}
- ${inWindow()&&!(S.session&&S.session.kind==='break')?'<button data-act="savechip" style="position:absolute;top:92px;left:50%;transform:translateX(-50%);z-index:5;border:0;border-radius:99px;background:#fff;color:var(--ink);font-weight:600;font-size:14px;min-height:40px;padding:0 16px">Save this for later? ›</button>':''}
+ const v=VIDEOS[S.feed.i%VIDEOS.length],light=['Bilibili','RedNote'].includes(S.app);
+ $('#v-feed').className='view full feed on app-'+S.app.replace(' ','')+(light?' light':'')+(studyPaused()?' paused':'');
+ $('#v-feed').innerHTML=feedBody(v,S.feed.i)+`
+ <div class="fbar"><button class="pill" data-act="leavefeed" style="border:0;color:inherit">${studyPaused()?'‹ Back to study':'‹ Home'}</button><span class="pill" id="fmins"></span></div>${studyPaused()?`<div style="position:absolute;top:140px;left:50%;transform:translateX(-50%);z-index:5;background:var(--warm);color:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap">${S.session.peeking?'Lock break · 2 min':'Study paused · '+Math.ceil(S.session.left)+' min left'}</div>`:''}
+ ${watched()&&(inStudy()||inWindow())&&!(S.session&&S.session.kind==='break')?'<button data-act="savechip" style="position:absolute;top:92px;left:50%;transform:translateX(-50%);z-index:5;border:0;border-radius:99px;background:#fff;color:var(--ink);font-weight:600;font-size:14px;min-height:40px;padding:0 16px">Save this for later ›</button>':''}
  <div class="dim" id="dim"></div>
  <div class="fctl"><button data-act="next">Next video ↓</button><button data-act="skip5">Scroll 5 min ⏩</button></div>`;
  const bedtime=S.set.bed&&S.now>=23*60;$('#dim').style.display=bedtime?'block':'none';$('#v-feed').classList.toggle('grey',bedtime);
+ $('#statusBar').style.color=light?'':'#fff';
  renderFeedBar();
 }
 const studyPaused=()=>!!(S.session&&S.session.kind==='study');
-function renderFeedBar(){const e=$('#fmins');if(e)e.textContent=`Simulated TikTok · ${Math.round(S.feed.mins)} min`}
+function renderFeedBar(){const e=$('#fmins');if(e)e.textContent=`Simulated ${S.app} · ${Math.round(S.feed.mins)} min`}
 function checkReminder(){
- if(!S.set.track||!inWindow()||S.feed.skipped||$('#veil').classList.contains('on'))return;
+ if(!watched()||!S.set.track||!(inStudy()||inWindow())||S.feed.skipped||$('#veil').classList.contains('on'))return;
  if(S.set.when==='open')return;
  const due=S.feed.snoozeAt!=null?S.feed.mins>=S.feed.snoozeAt:(!S.feed.reminded&&S.feed.mins>=remindAfter());
  if(due){S.feed.reminded=true;S.feed.snoozeAt=null;alertUser();checkin('scroll')}
@@ -452,7 +553,7 @@ function checkReminder(){
 function checkin(why){
  const p=S.plan,used=S.feed.snoozeUsed;
  const dl=dueSoon()?`<br><b style="color:#A8461A">“${esc(p.task)}” is due in ${dueText()}.</b>`:'';
- const reason0=why==='chip'?`Park this video in your Saved list and keep your study flow.`:why==='open'?`You opened TikTok during your study plan (${p.start}–${p.end}).`:`TikTok has been open for ${Math.round(S.feed.mins)} minutes during your study plan (${p.start}–${p.end}).`;
+ const reason0=why==='chip'?`Park this video in your Saved list and keep your study flow.`:why==='again'?`This is the second time you opened a video app in this study session.`:why==='open'?`You opened ${S.app} during your study plan (${p.start}–${p.end}).`:`${S.app} has been open for ${Math.round(S.feed.mins)} minutes during your study plan (${p.start}–${p.end}).`;
  const reason=reason0+dl;
  sheet(`<div class="sheet-ico" style="background:var(--warm2)"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="16" y="6" width="16" height="36" rx="4" fill="#E2672B"/><rect x="19" y="11" width="10" height="22" rx="1" fill="#FBE6DA"/><path d="M9 16q-4 8 0 16M4 12q-6 12 0 24M39 16q4 8 0 16M44 12q6 12 0 24" stroke="#E2672B" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="row" style="margin-bottom:10px"><span class="chip warm">${S.set.vib?'Bzz · Bzz · Bzz':'Reminder'}</span></div>
  <h3 style="font-size:24px;margin-bottom:6px">Ready for ${p.study} minutes of ${esc(p.task)}?</h3>
@@ -467,11 +568,11 @@ function checkin(why){
 }
 function saveSheet(next){
  const v=VIDEOS[S.feed.i%VIDEOS.length];
- sheet(`<h3 style="font-size:22px;margin-bottom:4px">Save for later</h3><p class="sub" style="margin:0 0 8px">In the real app you’d tap Share → Copy link in TikTok, and the link lands here.</p>
+ sheet(`<h3 style="font-size:22px;margin-bottom:4px">Save for later</h3><p class="sub" style="margin:0 0 8px">In the real app you’d tap Share → Copy link in ${S.app}, and the link lands here.</p>
  <div class="row" style="gap:6px;margin-bottom:12px;flex-wrap:wrap"><span class="chip">Share</span><span class="sub">→</span><span class="chip">Copy link</span><span class="sub">→</span><span class="chip">SaveForLater</span><span class="chip warm" style="margin-left:auto">Demo link</span></div>
- <div class="card" style="display:flex;gap:12px"><div class="thumb">${scene(S.feed.i%VIDEOS.length)}</div><div style="flex:1"><div class="field" style="margin-bottom:8px"><label class="lab" for="svLabel">Label</label><input type="text" id="svLabel" value="${esc(v.d)}"></div><div class="url">${esc(v.u)}</div><div class="sub" style="font-size:12px;margin-top:4px">Simulated: this demo cannot read real TikTok links.</div></div></div>
+ <div class="card" style="display:flex;gap:12px"><div class="thumb">${scene(S.feed.i%VIDEOS.length)}</div><div style="flex:1"><div class="field" style="margin-bottom:8px"><label class="lab" for="svLabel">Label</label><input type="text" id="svLabel" value="${esc(v.d)}"></div><div class="url">${esc(vurl(v))}</div><div class="sub" style="font-size:12px;margin-top:4px">Simulated: this demo cannot read real ${S.app} links.</div></div></div>
  <div class="stack"><button class="btn" id="svYes">Save${next==='study'?' & start studying':''}</button><button class="btn line" id="svNo">${next==='study'?'Start without saving':'Don’t save'}</button></div>`);
- const done=save=>{if(save){S.saved.unshift({k:S.feed.i%VIDEOS.length,label:$('#svLabel').value.trim()||v.d,url:v.u,at:'today '+hm(S.now)});toast('Saved for later')}closeSheet();if(next==='study'){if(studyPaused())ACT.resume();else startSession('study',S.plan.study)}else if(next==='back')timeoutBack()};
+ const done=save=>{if(save){S.saved.unshift({k:S.feed.i%VIDEOS.length,label:$('#svLabel').value.trim()||v.d,url:vurl(v),at:'today '+hm(S.now)});toast('Saved for later')}closeSheet();if(next==='study'){if(studyPaused())ACT.resume();else startSession('study',S.plan.study)}else if(next==='back')timeoutBack()};
  $('#svYes').onclick=()=>done(true);$('#svNo').onclick=()=>done(false);
 }
 /* ---------- SESSIONS ---------- */
@@ -489,14 +590,14 @@ function renderTimer(full){
    <h2 style="font-size:26px;margin-top:16px">${esc(S.plan.task)}</h2><div class="sub">${s.starter?'Tiny step: '+esc(s.step):esc(S.plan.goal)}</div>
    <div class="ring"><svg viewBox="0 0 250 250"><circle cx="125" cy="125" r="110" fill="none" stroke="var(--blue3)" stroke-width="14"/><circle class="arc" cx="125" cy="125" r="110" fill="none" stroke="var(--blue)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" transform="rotate(-90 125 125)"/></svg><div class="t"><b class="tleft"></b><span class="sub">minutes left</span></div></div>
    <p class="sub" style="text-align:center;margin:0 0 18px">${s.starter?'Momentum: rung '+(S.rung+1)+' of 4. You can stop when it ends.':'No pause button. Time in a video app doesn’t count as study.'}</p>
-   <div class="stack"><button class="btn ghost" data-act="tiktok">Try opening TikTok</button>${s.lock?'<div class="sub" style="text-align:center;font-size:13px">Strict lock (you turned it on): video apps open again when the timer ends.</div><button class="link" data-act="unlockask">Turn off the lock for this session</button>':'<button class="link" data-act="endearly">End early (this session won’t count)</button>'}</div>`;
+   <div class="stack"><button class="btn ghost" data-act="tiktok">Try opening a video app</button>${s.lock?'<div class="sub" style="text-align:center;font-size:13px">Strict lock (you turned it on): video apps open again when the timer ends.</div><button class="link" data-act="unlockask">Turn off the lock for this session</button>':'<button class="link" data-act="endearly">End early (this session won’t count)</button>'}</div>`;
   const R=$(s.kind==='study'?'#v-focus':'#v-break'),a=R.querySelector('.arc'),t=R.querySelector('.tleft');if(a)a.setAttribute('stroke-dashoffset',C*(1-pct));if(t)t.textContent=txt;
  }else{
   if(full)$('#v-break').innerHTML=`<span class="chip" style="background:#DDF1EA;color:var(--green)">Break · up to 30 min</span>
    <h2 style="font-size:26px;margin-top:16px">Enjoy your break</h2><div class="sub">Your saved videos are ready. When the break ends, we’ll take you back.</div>
    <div class="ring"><svg viewBox="0 0 250 250"><circle cx="125" cy="125" r="110" fill="none" stroke="#DDF1EA" stroke-width="14"/><circle class="arc" cx="125" cy="125" r="110" fill="none" stroke="var(--green)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" transform="rotate(-90 125 125)"/></svg><div class="t"><b class="tleft"></b><span class="sub">break left</span></div></div>
    <div class="card"><div class="lab">Next reminder</div><div class="between"><span id="nr">${S.nextReminder?'When the break ends: back to '+esc(S.plan.task):'Off: you’ll come back on your own'}</span><button class="mini" data-act="togglenr">${S.nextReminder?'Delete':'Restore'}</button></div></div>
-   <div class="stack"><button class="btn dark" data-act="watchbreak">Watch videos (simulated TikTok)</button><button class="btn line" data-act="endbreak">Back to study now</button></div>`;
+   <div class="stack"><button class="btn dark" data-act="watchbreak">Watch videos (simulated app)</button><button class="btn line" data-act="endbreak">Back to study now</button></div>`;
   const R=$(s.kind==='study'?'#v-focus':'#v-break'),a=R.querySelector('.arc'),t=R.querySelector('.tleft');if(a)a.setAttribute('stroke-dashoffset',C*(1-pct));if(t)t.textContent=txt;
  }
 }
@@ -574,7 +675,7 @@ const ZH={
 'A message only. You can always carry on.':'只弹出消息，你随时可以继续。','The app waits a few seconds before opening, so you choose on purpose.':'App 打开前先等几秒，让你想清楚再决定。','Videos stay closed until the study session ends. Only works if you switch it on before starting.':'学习结束前视频 App 都打不开。必须在开始学习前打开才生效。',
 'Pause before the app opens':'打开前等待','Night':'夜间','Dim the screen in bed':'躺床上时屏幕变暗','After 23:00, video apps turn dim and grey.':'23:00 以后，视频 App 会变暗变灰。','Privacy':'隐私','Use app-open time':'使用 App 打开时长','Needed for reminders. Counted on this phone only.':'提醒需要用到，只在这台手机上统计。','What we use:':'我们会用：','which watched app is open and for how long, and your plan times.':'哪个被关注的 App 打开了、开了多久，以及你的计划时间。','What we never use:':'我们绝不会用：','what you watch, your messages, your location.':'你看的内容、你的消息、你的位置。','Delete all my data':'删除我的全部数据','About':'关于','A student prototype for the Human-Computer Interaction design challenge, Group 39. Everything here is simulated.':'这是第 39 组为人机交互（HCI）设计挑战制作的学生原型，所有内容都是模拟的。','Language':'语言',
 'Delete all data?':'删除全部数据？','Your plan, saved videos and usage counts will be removed from this phone. This can’t be undone.':'你的计划、保存的视频和使用统计都会从这台手机上删除，无法恢复。','Delete everything':'全部删除','Cancel':'取消',
-'Opening TikTok':'正在打开抖音','Take a breath. Do you still want to watch now?':'深呼吸一下。你现在还想看吗？','Study instead':'改去学习','Open TikTok':'打开抖音','‹ Home':'‹ 首页','Save this for later? ›':'先存下来稍后看？ ›','Save':'收藏','Share':'分享','Next video ↓':'下一个视频 ↓','Scroll 5 min ⏩':'刷 5 分钟 ⏩',
+'Opening TikTok':'正在打开抖音','Take a breath. Do you still want to watch now?':'深呼吸一下。你现在还想看吗？','Study instead':'改去学习','Open TikTok':'打开抖音','‹ Home':'‹ 首页','Save this for later ›':'先存下来稍后看 ›','Save':'收藏','Share':'分享','Next video ↓':'下一个视频 ↓','Scroll 5 min ⏩':'刷 5 分钟 ⏩',
 '5-minute dorm ramen hack':'5 分钟宿舍泡面神操作','POV: you said "one more video" an hour ago':'POV：你一小时前说「再看一个就学」','He really thought he could fit':'它真以为自己塞得进去','Best goals of the week':'本周最佳进球','Hidden café in Birmingham you need to try':'伯明翰一家宝藏咖啡馆',
 'Reminder':'提醒','Park this video in your Saved list and keep your study flow.':'把这个视频存进「已保存」，继续保持学习状态。','Save this video & start':'存下这个视频，开始学习','Start with a tiny step':'先从一小步开始','5 more minutes, then remind me':'再看 5 分钟，然后提醒我','Snooze already used':'「再看 5 分钟」已用过','Skip reminders for tonight’s plan':'今晚这个计划不再提醒','Why am I seeing this?':'为什么会看到这个提醒？',
 'Save for later':'稍后再看','Label':'标题','Save & start studying':'保存并开始学习','Start without saving':'不保存，直接开始','Don’t save':'不保存',
@@ -586,14 +687,14 @@ const ZH={
 'Time’s up':'时间到了','Your break has ended.':'休息结束了。','Want to keep the video you were watching?':'要存下正在看的这个视频吗？','Save this video':'存下这个视频','Videos are paused until your next break.':'下次休息前，视频先暂停。',
 'Session complete':'本轮完成','Studying first earned you a break.':'先学习，换来了休息时间。','Waiting for you':'等你来看','Finish for tonight':'今晚到此结束','That’s okay.':'没关系。','Start a tiny step now':'现在走一小步','Back to Tonight':'回到首页',
 'HCI Design Challenge · Group 39':'HCI 设计挑战 · 第 39 组','Interactive prototype. It steps in when short videos eat into a study plan, lets you save the video for later, and gets you back to studying.':'可交互原型。当短视频占用学习时间时，它会提醒你，让你把视频存下稍后再看，然后回到学习。','Try a scenario':'试一个场景','Open TikTok during study time':'学习时间打开抖音','Start a study session':'开始一轮学习','Reset demo':'重置演示','Demo speed':'演示速度','1 min = 1 s':'1 秒 = 1 分钟','Real':'真实',
-'Time only moves while a video app or a timer is running. Everything is simulated: the prototype cannot see real apps, block your phone, or save real TikTok videos.':'只有在刷视频或计时的时候时间才会走。所有内容都是模拟的：原型看不到真实 App、不能锁手机，也不能保存真实的抖音视频。',
+'Time only moves while a video app or a timer is running. Everything is simulated: the prototype cannot see real apps, block your phone, or save real videos.':'只有在刷视频或计时的时候时间才会走。所有内容都是模拟的：原型看不到真实 App、不能锁手机，也不能保存真实的视频。',
 'Demo controls':'演示控制','Everything is simulated. Time runs at 1 minute per second.':'所有内容都是模拟的，1 秒 = 1 分钟。','Close':'关闭','Outside your study time':'不在学习时间内','Open TikTok anyway':'仍然打开抖音','Demo ▾':'演示 ▾',
-'Plan created':'计划已创建','Plan saved':'计划已保存','Add a study task first':'请先填写学习任务','Pick day, month and year':'请选择完整的日、月、年','Start and end can’t be the same':'开始和结束时间不能相同','Create a study plan first':'请先创建学习计划','Removed':'已删除','Link copied':'链接已复制','Copy not allowed here':'这里不能复制','Paste a link first':'请先粘贴链接','This is how reminders will feel':'提醒就是这种感觉','All data deleted':'已删除全部数据','Okay, 5 more minutes':'好，再看 5 分钟','No more reminders for tonight’s plan':'今晚这个计划不再提醒','Nice work. Your ladder is saved.':'做得好，阶梯进度已保存。','Well done tonight':'今晚辛苦了','Demo reset':'演示已重置','Break over':'休息结束',
+'Recommended':'推荐','Popular':'热门','Live':'直播','Anime':'番剧','+ Follow':'+ 关注','Follow':'关注','Favourite':'收藏','Up next':'接下来播放','Say something…':'说点什么…','Subscribe':'订阅','Dislike':'不喜欢','Remix':'混剪','Only a kettle and 5 minutes. Perfect for exam week.':'只要一个烧水壶，5 分钟搞定，考试周必备。','Me at 1 a.m. promising this is the last one.':'凌晨一点的我：这真的是最后一个了。','He tried three times. Respect.':'它试了三次，respect。','Which one is your favourite? Comment below.':'你最喜欢哪一个？评论区告诉我。','Quiet, cosy and good coffee. Great for reading too.':'安静、舒服、咖啡好喝，也很适合看书。','Welcome back':'欢迎回来','Lock them, help me focus':'锁住，帮我专注','No thanks, I’ve got this':'不用，相信自己','Video apps locked until this session ends':'本轮结束前视频 App 已锁定','Okay. If you open one again, the pause will be longer.':'好的。如果再次打开，等待时间会更长。','Second time this session · longer pause':'本轮第二次打开 · 等待更久','This is the second time you opened a video app in this study session.':'这是你在本轮学习中第二次打开视频 App。','Plan created':'计划已创建','Which app do you open?':'你要打开哪个 App？','Your study timer is paused while you choose. Any video app you open now gets a reminder.':'选择时学习计时已暂停。现在打开任何视频 App 都会提醒。','These are the apps you chose to watch in your plan.':'这些是你在计划里选择关注的 App。','You aren’t watching any apps, so none of them will remind you.':'你没有关注任何 App，所以都不会提醒。','Try opening a video app':'试试打开视频 App','Watch videos (simulated app)':'看视频（模拟 App）','In the video app, tap Share → Copy link, then paste it here.':'在视频 App 里点「分享 → 复制链接」，再粘贴到这里。','Open a video app during study time':'学习时间打开视频 App','Open a video app anyway':'仍然打开视频 App','Opening TikTok':'正在打开抖音','Simulated: this demo cannot read real TikTok links.':'模拟：演示版无法读取真实的抖音链接。','TikTok isn’t on your watched list: no reminder':'抖音不在你关注的 App 里，不会提醒','No study plan: no reminder':'还没有学习计划，不会提醒','Plan saved':'计划已保存','Add a study task first':'请先填写学习任务','Pick day, month and year':'请选择完整的日、月、年','Start and end can’t be the same':'开始和结束时间不能相同','Create a study plan first':'请先创建学习计划','Removed':'已删除','Link copied':'链接已复制','Copy not allowed here':'这里不能复制','Paste a link first':'请先粘贴链接','This is how reminders will feel':'提醒就是这种感觉','All data deleted':'已删除全部数据','Okay, 5 more minutes':'好，再看 5 分钟','No more reminders for tonight’s plan':'今晚这个计划不再提醒','Nice work. Your ladder is saved.':'做得好，阶梯进度已保存。','Well done tonight':'今晚辛苦了','Demo reset':'演示已重置','Break over':'休息结束',
 'Paste a video link':'粘贴视频链接'};
 const STEPZH=s=>ZH[s]||s;
 const tt=s=>ZH[s]?ZH[s]:s.replace(/TikTok/g,'抖音');
 const ZHR=[
-[/^(\d+)-day streak$/,(m,a)=>`连续 ${a} 天`],[/^Next study window: (.+)$/,(m,a)=>`下次学习时间：${a}`],[/^Study (\d+) min$/,(m,a)=>`学习 ${a} 分钟`],[/^Break (\d+) min$/,(m,a)=>`休息 ${a} 分钟`],
+[/^🔥 (\d+)-day streak$/,(m,a)=>`🔥 连续 ${a} 天`],[/^(\d+)-day streak$/,(m,a)=>`连续 ${a} 天`],[/^Next study window: (.+)$/,(m,a)=>`下次学习时间：${a}`],[/^Study (\d+) min$/,(m,a)=>`学习 ${a} 分钟`],[/^Break (\d+) min$/,(m,a)=>`休息 ${a} 分钟`],
 [/^(\d+) days? (\d+) h$/,(m,a,b)=>`${a} 天 ${b} 小时`],[/^(\d+) h$/,(m,a)=>`${a} 小时`],[/^Start studying · (\d+) min$/,(m,a)=>`开始学习 · ${a} 分钟`],[/^Start with a (\d+)-min break$/,(m,a)=>`先休息 ${a} 分钟`],
 [/^(\d+) min$/,(m,a)=>`${a} 分钟`],[/^(\d+) s$/,(m,a)=>`${a} 秒`],[/^studied · (\d+) sessions?$/,(m,a)=>`已学习 · ${a} 轮`],[/^(\d+) small wins? this week$/,(m,a)=>`本周 ${a} 次小胜利`],
 [/^Rung (\d) · (.+)$/,(m,a,b)=>`第 ${a} 级 · ${({'First step':'迈出第一步','Another step':'再走一步','Keep going':'继续保持','Longer focus':'更长专注'})[b]||b}`],
@@ -609,8 +710,11 @@ const ZHR=[
 [/^Go for a full (\d+)-min session$/,(m,a)=>`来一轮完整的 ${a} 分钟学习`],[/^Break · up to 30 min$/,()=>`休息 · 最多 30 分钟`],[/^When the break ends: back to (.+)$/,(m,a)=>`休息结束时：回去学「${a}」`],
 [/^(\d+)-minute break is over$/,(m,a)=>`${a} 分钟的休息结束了`],[/^(\d+) minutes of (.+)$/,(m,a,b)=>`完成 ${a} 分钟「${b}」`],[/^Streak: (\d+) days$/,(m,a)=>`连续 ${a} 天`],[/^(\d+) saved videos?$/,(m,a)=>`${a} 个已保存的视频`],
 [/^Take a (\d+)-minute break$/,(m,a)=>`休息 ${a} 分钟`],[/^(.+?) Tonight isn’t a write-off: one small step still counts\.$/,(m,a)=>`${({'You ended the session early.':'你提前结束了这轮学习。','You did 3 minutes.':'你学了 3 分钟。'})[a]||a} 今晚还没结束：哪怕一小步也算数。`],
-[/^Your plan runs (.+), so no reminder would appear now\. Move the demo clock to (.+)\?$/,(m,a,b)=>`你的计划时间是 ${a}，现在不会出现提醒。要把演示时钟调到 ${b} 吗？`],[/^Jump to (.+) and open TikTok$/,(m,a)=>`调到 ${a} 并打开抖音`]];
-function trText(s){const k=s.trim();if(!k||!/[A-Za-z]/.test(k))return null;if(ZH[k])return s.replace(k,ZH[k]);for(const[r,f]of ZHR){if(r.test(k))return s.replace(k,k.replace(r,f))}return null}
+[/^Your plan runs (.+), so no reminder would appear now\. Move the demo clock to (.+)\?$/,(m,a,b)=>`你的计划时间是 ${a}，现在不会出现提醒。要把演示时钟调到 ${b} 吗？`],[/^(.+) views · (\d+) days ago$/,(m,a,b)=>`${a} 播放 · ${b} 天前`],[/^(.+) followers$/,(m,a)=>`${a} 粉丝`],[/^(\d\d-\d\d) · Birmingham$/,(m,a)=>`${a} · 伯明翰`],[/^♫ (.+) · Original (audio|sound)$/,(m,a)=>`♫ ${a} · 原声`],[/^Want to lock video apps for the rest of this session \((\d+) min\)\? It’s your choice\. You can still take one 2-minute break or turn the lock off\.$/,(m,a)=>`要在本轮剩下的 ${a} 分钟里锁住视频 App 吗？由你决定。锁住后仍可临时打开一次 2 分钟，也可以随时关闭强锁。`],[/^You chose to lock video apps when you came back from your last video\. It opens again when the timer ends \((\d+) min of study left\)\.$/,(m,a)=>`这是你上次看完视频回来时自己选择的锁定。计时结束后才会解锁（还要学 ${a} 分钟）。`],[/^Jump to (.+) and open a video app$/,(m,a)=>`调到 ${a} 并打开视频 App`],[/^Simulated (.+) · (\d+) min$/,(m,a,b)=>`模拟${APPZH[a]||a} · ${b} 分钟`],[/^(.+) is locked$/,(m,a)=>`${APPZH[a]||a}已锁定`],[/^Open (TikTok|Bilibili|RedNote|Instagram|YouTube Shorts)$/,(m,a)=>`打开${APPZH[a]}`]];
+function trCore(k){if(ZH[k])return ZH[k];for(const[r,f]of ZHR){if(r.test(k))return k.replace(r,f)}return null}
+function trText(s){const k=s.trim();if(!k||!/[A-Za-z]/.test(k))return null;let r=trCore(k);
+ if(r==null&&S&&S.app&&S.app!=='TikTok'&&k.includes(S.app)){const r2=trCore(k.split(S.app).join('TikTok'));if(r2!=null)r=r2.split('抖音').join(APPZH[S.app])}
+ return r==null?null:s.replace(k,r)}
 function trTree(root){if(LANG!=='zh')return;
  if(root.nodeType===3){const n=trText(root.nodeValue);if(n!=null&&n!==root.nodeValue)root.nodeValue=n;return}
  if(root.nodeType!==1)return;
@@ -624,7 +728,7 @@ function langPill(){return `<button class="mini" data-act="lang" style="margin-l
 function setLang(l){LANG=l;try{localStorage.setItem('sfl-lang',l)}catch(e){}document.documentElement.lang=l==='zh'?'zh-CN':'en';
  closeSheet();const v=S.view;if(v==='welcome')welcome();else if(['home','saved','settings','plan'].includes(v))go(v);else if(v==='feed')renderFeed();else if(S.session)renderTimer(true);
  $$('#railLang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
- if(l==='zh')trTree(document.body);else{$('.rail').innerHTML=ORIG.rail;$('#nav').innerHTML=ORIG.nav;$('#demoFab').textContent=ORIG.fab;$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===(['home','saved','settings'].includes(v)?v:'home')));bindRail()}}
+ if(l==='zh')trTree(document.body);else{$('.rail').innerHTML=ORIG.rail;$('#nav').innerHTML=ORIG.nav;$('#demoFab').textContent=ORIG.fab;navLabel();$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===(['home','saved','settings'].includes(v)?v:'home')));bindRail()}}
 const ORIG={rail:$('.rail').innerHTML,nav:$('#nav').innerHTML,fab:$('#demoFab').textContent};
 function bindRail(){$$('#railLang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===LANG);b.onclick=()=>{if(b.dataset.l!==LANG)setLang(b.dataset.l)}});
  $$('#speedSeg button').forEach(b=>{b.classList.toggle('on',+b.dataset.speed===S.speed);b.onclick=()=>{S.speed=+b.dataset.speed;$$('#speedSeg button').forEach(x=>x.classList.toggle('on',x===b));startClock()}})}
@@ -638,17 +742,19 @@ const ACT={
  startfocus:()=>{if(!S.plan){go('plan');toast('Create a study plan first');return}if(S.plan.order==='break'&&!S.session&&S.today.sessions===0&&S.view==='home'){startSession('break',S.plan.brk)}else startSession('study',S.plan.study)},
  starter:()=>{if(!S.plan){go('plan');toast('Create a study plan first');return}startSmall()},
  more:()=>{closeSheet();S.rung>=3?startSession('study',S.plan.study):startSession('study',[5,10,15][Math.min(2,S.rung)],true,'Another step');},
- tiktok:openTikTok,
- demotiktok:()=>{if(!S.plan){go('plan');toast('Create a study plan first');return}if(inWindow()){openTikTok();return}
-  sheet(`<h3 style="font-size:22px;margin-bottom:6px">Outside your study time</h3><p class="sub" style="margin:0 0 16px">Your plan runs ${S.plan.start}–${S.plan.end}, so no reminder would appear now. Move the demo clock to ${S.plan.start}?</p><div class="stack"><button class="btn" id="jump">Jump to ${S.plan.start} and open TikTok</button><button class="btn line" data-act="tiktok">Open TikTok anyway</button></div>`);
-  $('#jump').onclick=()=>{const a=toMin(S.plan.start);S.now=S.now-S.now%1440+a+(a<S.now%1440?1440:0);$('#clock').textContent=hm(S.now);openTikTok()}},
+ tiktok:pickApp,
+ demotiktok:()=>{if(!S.plan){go('plan');toast('Create a study plan first');return}if(inWindow()){pickApp();return}
+  sheet(`<h3 style="font-size:22px;margin-bottom:6px">Outside your study time</h3><p class="sub" style="margin:0 0 16px">Your plan runs ${S.plan.start}–${S.plan.end}, so no reminder would appear now. Move the demo clock to ${S.plan.start}?</p><div class="stack"><button class="btn" id="jump">Jump to ${S.plan.start} and open a video app</button><button class="btn line" data-act="tiktok">Open a video app anyway</button></div>`);
+  $('#jump').onclick=()=>{const a=toMin(S.plan.start);S.now=S.now-S.now%1440+a+(a<S.now%1440?1440:0);$('#clock').textContent=hm(S.now);pickApp()}},
  next:()=>{S.feed.i++;renderFeed()},
  skip5:()=>{for(let i=0;i<5;i++)step()},
- leavefeed:()=>{S.feed.watching=false;if(S.session){show(S.session.kind==='break'?'break':'focus',false);renderTimer(true);if(S.session.kind==='study')toast('Welcome back. Your timer resumed.')}else go('home')},
+ leavefeed:()=>{S.feed.watching=false;if(S.session){show(S.session.kind==='break'?'break':'focus',false);renderTimer(true);if(S.session.kind==='study'){toast('Welcome back. Your timer resumed.');offerLock()}}else go('home')},
  peek:()=>{S.session.peekUsed=true;S.session.peeking=2;closeSheet();showFeed();toast('2 minutes. We’ll bring you back.')},
  unlockask:()=>sheet(`<h3 style="font-size:22px;margin-bottom:6px">Turn off the lock?</h3><p class="sub" style="margin:0 0 16px">You turned it on to help yourself focus. If you turn it off, video apps open normally for the rest of this session. Your study timer keeps going.</p><div class="stack"><button class="btn" data-close>Keep the lock</button><button class="btn line" data-act="unlock">Turn it off for this session</button></div>`),
  unlock:()=>{S.session.lock=false;closeSheet();show('focus',false);renderTimer(true);toast('Lock off for this session')},
- resume:()=>{if(S.session)S.session.peeking=0;closeSheet();S.feed.watching=false;show('focus',false);renderTimer(true);toast('Welcome back. Your timer resumed.')},
+ resume:()=>{const wasPeek=S.session&&S.session.peeking;if(S.session)S.session.peeking=0;closeSheet();S.feed.watching=false;show('focus',false);renderTimer(true);toast('Welcome back. Your timer resumed.');if(!wasPeek)offerLock()},
+ lockrest:()=>{S.session.lock=true;S.session.lockedLater=true;closeSheet();renderTimer(true);toast('Video apps locked until this session ends')},
+ nolock:()=>{S.session.declined=true;closeSheet();toast('Okay. If you open one again, the pause will be longer.')},
  savestart:()=>saveSheet('study'),
  savechip:()=>checkin('chip'),
  snooze:()=>{S.feed.snoozeUsed=true;S.feed.snoozeAt=S.feed.mins+5;closeSheet();toast('Okay, 5 more minutes')},
@@ -657,7 +763,7 @@ const ACT={
  donestop:()=>{closeSheet();go('home');toast('Nice work. Your ladder is saved.')},
  startbreak:()=>startSession('break',S.plan.brk),
  endbreak:()=>{S.session=null;startSession('study',S.plan.study)},
- watchbreak:()=>showFeed(),
+ watchbreak:()=>{if(S.plan&&S.plan.apps.length&&!S.plan.apps.includes(S.app))S.app=S.plan.apps[0];showFeed()},
  togglenr:()=>{S.nextReminder=!S.nextReminder;renderTimer(true)},
  tosave:()=>saveSheet('back'),
  backstudy:()=>timeoutBack(),
@@ -698,7 +804,7 @@ function welcome(){
 $('#demoFab').onclick=()=>{sheet(`<h3 style="font-size:22px;margin-bottom:6px">Demo controls</h3><p class="sub" style="margin:0 0 14px">Everything is simulated.</p>
  <div class="between" style="margin-bottom:10px"><b style="font-size:15px">Language</b><div class="seg" id="dLang" style="width:150px"><button type="button" data-l="en" class="${LANG==='en'?'on':''}">EN</button><button type="button" data-l="zh" class="${LANG==='zh'?'on':''}">中文</button></div></div>
  <div class="between" style="margin-bottom:14px"><b style="font-size:15px">Demo speed</b><div class="seg" id="dSpeed" style="width:150px"><button type="button" data-speed="1" class="${S.speed===1?'on':''}">1 min = 1 s</button><button type="button" data-speed="60" class="${S.speed===60?'on':''}">Real</button></div></div>
- <div class="stack"><button class="btn" data-go="demotiktok">Open TikTok during study time</button><button class="btn ghost" data-go="startfocus">Start a study session</button><button class="btn line" data-go="showwelcome">About this prototype</button><button class="btn line" data-go="reset">Reset demo</button><button class="link" data-close>Close</button></div>`);
+ <div class="stack"><button class="btn" data-go="demotiktok">Open a video app during study time</button><button class="btn ghost" data-go="startfocus">Start a study session</button><button class="btn line" data-go="showwelcome">About this prototype</button><button class="btn line" data-go="reset">Reset demo</button><button class="link" data-close>Close</button></div>`);
  $$('#dLang button').forEach(b=>b.onclick=()=>{if(b.dataset.l!==LANG)setLang(b.dataset.l)});
  $$('#dSpeed button').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.speed;$$('#dSpeed button').forEach(x=>x.classList.toggle('on',x===b));bindRail();startClock()})};
 $('#clock').textContent=hm(S.now%1440);bindRail();document.documentElement.lang=LANG==='zh'?'zh-CN':'en';if(/netlify\.app$/i.test(location.hostname))$('#app').classList.add('badge-safe');let seen=false;try{seen=localStorage.getItem('sfl-welcomed')==='1'}catch(e){}if(seen)go('home');else welcome();trTree(document.body);startClock();
