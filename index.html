@@ -29,6 +29,11 @@ button{cursor:pointer}
 .screenbox{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--paper)}
 .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:28px;border-radius:20px;background:#111;z-index:50}
 .status{position:relative;z-index:6;height:44px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 4px;font-size:13px;font-weight:600}
+.status-right{display:flex;align-items:center;gap:8px}
+.battery-readout{display:flex;align-items:center;gap:4px;font-size:11px;font-variant-numeric:tabular-nums}
+.battery-icon{position:relative;display:inline-block;width:17px;height:9px;border:1.5px solid currentColor;border-radius:2px;padding:1px}
+.battery-icon::after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;border-radius:0 1px 1px 0;background:currentColor}
+.battery-icon i{display:block;width:0;height:100%;border-radius:1px;background:currentColor;transition:width .25s}
 .view{position:absolute;inset:44px 0 0 0;overflow-y:auto;padding:12px 18px 96px;display:none}
 .view.on{display:block}
 .view.full{inset:0;padding:56px 18px 30px}
@@ -166,7 +171,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 
  <div class="phone"><div class="screenbox" id="app">
   <div class="notch"></div>
-  <div class="status" id="statusBar"><span id="clock">19:00</span><span>5G ▮▮▮</span></div>
+  <div class="status" id="statusBar"><span id="clock">19:00</span><span class="status-right"><span>5G ▮▮▮</span><span class="battery-readout" id="batteryReadout" aria-label="Battery status unavailable"><span class="battery-icon" aria-hidden="true"><i id="batteryFill"></i></span><span id="batteryLevel">--%</span><span id="batteryCharging" aria-hidden="true" style="display:none;color:var(--green);font-size:10px">⚡</span></span></span></div>
   <button class="demo-fab" id="demoFab">Demo ▾</button>
 
   <!-- TODAY -->
@@ -219,7 +224,7 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const simDate=()=>new Date(T0.getTime()+S.now*6e4);
 const fresh=()=>({
  now:realNow(), speed:1, tab:'home',
- plan:null, srcKind:null,
+ plan:null,
  saved:[],
  set:{vib:true,snd:false,mus:false,txt:false,when:'both',after:15,strength:'pause',pauseSec:5,bed:true,track:true},
  today:{opens:0,scroll:0,study:0,sessions:0}, streak:0, rung:0, weekWins:0,
@@ -242,6 +247,16 @@ function alertUser(){
  if(S.set.snd||S.set.mus){try{const A=new (window.AudioContext||window.webkitAudioContext)();const notes=S.set.mus?[523,659,784]:[880,880];notes.forEach((f,i)=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=f;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.08,A.currentTime+i*.22);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+i*.22+.2);o.start(A.currentTime+i*.22);o.stop(A.currentTime+i*.22+.22)})}catch(e){}}
 }
 function startClock(){clearInterval(tick);tick=setInterval(()=>{if(S.view==='feed'||S.session)step()},1000)}
+function initBattery(){
+ const level=$('#batteryLevel'),fill=$('#batteryFill'),indicator=$('#batteryReadout'),charging=$('#batteryCharging');
+ if(!level||!fill||!indicator)return;
+ const unavailable=()=>{level.textContent='--%';fill.style.width='0%';indicator.style.color='';indicator.title=LANG==='zh'?'此浏览器无法读取电量':'Battery status is unavailable in this browser';indicator.setAttribute('aria-label',indicator.title)};
+ if(typeof navigator.getBattery!=='function'){unavailable();return}
+ navigator.getBattery().then(battery=>{
+  const update=()=>{const pct=Math.round(battery.level*100);level.textContent=pct+'%';fill.style.width=pct+'%';indicator.style.color=pct<=20?'var(--warm)':'';charging.style.display=battery.charging?'':'none';indicator.title=(LANG==='zh'?'电量 ':'Battery ')+pct+'%'+(battery.charging?(LANG==='zh'?'，正在充电':' · charging'):'');indicator.setAttribute('aria-label',indicator.title)};
+  update();battery.addEventListener('levelchange',update);battery.addEventListener('chargingchange',update);
+ }).catch(unavailable);
+}
 function step(){ // one simulated minute per tick in demo mode; in real mode one real second = 1/60 minute
  const dm=S.speed===1?1:1/60;
  S.now+=dm; $('#clock').textContent=hm(S.now%1440);
@@ -292,10 +307,6 @@ function tree(mins){const h=Math.min(110,14+mins*2.2),n=Math.min(8,Math.floor(mi
  for(let i=0;i<n;i++){const y=146-14-i*(h-10)/8,s=i%2?1:-1,c=i%3?'#2E9A7E':'#1F7A6B';l+=`<path d="M80 ${y} q${s*26} -18 ${s*34} -2 q${s*-18} 14 ${s*-34} 2z" fill="${c}"/>`}
  const bud=mins>=30?`<circle cx="80" cy="${146-h-6}" r="9" fill="#F2B233"/><circle cx="80" cy="${146-h-6}" r="4" fill="#E2672B"/>`:'';
  return `<svg viewBox="0 0 160 190" width="104" height="124" aria-hidden="true"><ellipse cx="80" cy="186" rx="48" ry="5" fill="#000" opacity=".08"/><path d="M80 146 V${146-h}" stroke="#1F7A6B" stroke-width="5" stroke-linecap="round"/>${l}${bud}<path d="M42 146h76l-10 38H52z" fill="#D9A273"/><path d="M42 146h76l-3 12H45z" fill="#C08657"/><rect x="36" y="138" width="88" height="12" rx="4" fill="#E7B88C"/></svg>`}
-const SRC={lms:'Course site',cal:'Phone calendar',tt:'School timetable',manual:'Type it myself'};
-const SRCSUB={lms:'Canvas, Moodle, Blackboard…',cal:'Apple, Google, Outlook',tt:'Class times from your school',manual:'No connection'};
-const TT={classes:[['09:00','11:00','HCI lecture'],['14:00','16:00','Machine Learning lab']],free:[['11:00','12:00'],['16:00','18:00'],['19:00','21:00']]};
-const CANVAS=[{course:'Human-Computer Interaction',title:'HCI poster (A3 PDF)',date:'2026-12-02',time:'12:00'},{course:'Human-Computer Interaction',title:'HCI slide deck + viva deck',date:'2026-12-04',time:'17:00'}];
 const dueHours=()=>{if(!S.plan||!S.plan.deadline)return null;const d=(new Date(S.plan.deadline+'T'+(S.plan.dueTime||'23:59'))-simDate())/36e5;return isNaN(d)?null:d};
 const dueSoon=()=>{const h=dueHours();return h!=null&&h>=0&&h<=72};
 const remindAfter=()=>dueSoon()?Math.min(10,S.set.after):S.set.after;
@@ -309,7 +320,7 @@ function renderHome(){
   <h3 style="font-size:22px">${esc(p.task)}</h3>
   <div class="sub" style="margin:2px 0 12px">${esc(p.goal)}</div>
   <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:14px"><span class="chip">${p.start}–${p.end}</span><span class="chip">Study ${p.study} min</span><span class="chip">Break ${p.brk} min</span><span class="chip">${p.order==='study'?'Study first':'Break first'}</span></div>
-  ${p.deadline?`<div class="between" style="background:var(--warm2);border-radius:14px;padding:10px 12px;margin-bottom:14px"><span style="font-size:14px;color:#A8461A;font-weight:600">Deadline in${p.source==='lms'||p.source==='cal'?` <span class="chip" style="background:#fff;color:#A8461A;margin-left:4px">${p.source==='lms'?'From course site':'From calendar'}</span>`:''}</span><b style="font-family:'Space Grotesk',Inter,'PingFang SC',system-ui,sans-serif;color:#A8461A">${dueText()}</b></div>`:''}
+  ${p.deadline?`<div class="between" style="background:var(--warm2);border-radius:14px;padding:10px 12px;margin-bottom:14px"><span style="font-size:14px;color:#A8461A;font-weight:600">Deadline in</span><b style="font-family:'Space Grotesk',Inter,'PingFang SC',system-ui,sans-serif;color:#A8461A">${dueText()}</b></div>`:''}
   <div class="stack"><button class="btn" data-act="startfocus">${p.order==='study'?'Start studying · '+p.study+' min':'Start with a '+p.brk+'-min break'}</button>
   <button class="btn ghost" data-act="starter">Not feeling it? Start with a tiny step</button></div>
  </div>`:`<div class="card" style="text-align:center;padding:26px 18px">
@@ -356,27 +367,11 @@ function renderPlan(){
  $('#pStudy').oninput=e=>$('#oStudy').textContent=e.target.value+' min';
  $('#pBrk').oninput=e=>$('#oBrk').textContent=e.target.value+' min';
  $$('#pOrder button').forEach(b=>b.onclick=()=>{$$('#pOrder button').forEach(x=>x.classList.toggle('on',x===b))});
- let src=p.source||'manual',srcTime=p.dueTime||'23:59';
- function renderSrc(){const k=S.srcKind;const box=$('#srcBox');
-  const pick=`<div class="between"><b style="font-size:14px">Where do your deadlines come from?</b><span class="chip" style="background:#fff">Simulated</span></div>
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">${Object.keys(SRC).map(s=>`<button type="button" class="opt${k===s?' on':''}" data-src="${s}" style="min-height:56px;padding:8px 10px;gap:8px"><span class="dot"></span><span><b style="font-size:13.5px;display:block">${SRC[s]}</b><span style="font-size:11.5px;color:var(--mute);font-weight:500">${SRCSUB[s]}</span></span></button>`).join('')}</div>`;
-  let body='';
-  if(k==='lms'||k==='cal')body=`<div class="sub" style="font-size:12.5px;margin:10px 0 6px">${k==='lms'?'Connected to your course site (Canvas). Tap a deadline to fill in the task.':'Read from your phone calendar. Tap a deadline to fill in the task.'}</div><div class="stack" style="gap:6px">${CANVAS.map((c,i)=>`<button type="button" class="opt${p.source===k&&(p.task===c.title||p.task===ZH[c.title])?' on':''}" data-dl="${i}" style="min-height:48px"><span class="dot"></span><span style="flex:1"><b style="font-size:14px;display:block">${c.title}</b><span style="font-size:12.5px;color:var(--mute);font-weight:500">Due ${c.date.slice(8)} ${MON[+c.date.slice(5,7)-1]} · ${c.time}</span></span></button>`).join('')}</div>`;
-  if(k==='tt')body=`<div class="sub" style="font-size:12.5px;margin:10px 0 6px">A timetable has class times, not deadlines, so we use it to find free time to study. Tap a free slot to set your study window.</div>
-   <div style="font-size:13px;margin-bottom:6px">${TT.classes.map(c=>`<div class="between" style="padding:3px 0;color:var(--mute)"><span>${c[2]}</span><span>${c[0]}–${c[1]}</span></div>`).join('')}</div>
-   <div class="row" style="gap:6px;flex-wrap:wrap">${TT.free.map((f,i)=>`<button type="button" class="mini" data-slot="${i}" style="background:#fff">Free ${f[0]}–${f[1]}</button>`).join('')}</div>`;
-  if(k==='manual')body=`<div class="sub" style="font-size:12.5px;margin-top:10px">Fill in the task and deadline yourself below. Nothing is connected.</div>`;
-  box.innerHTML=pick+body;
-  $$('#srcBox [data-src]').forEach(b=>b.onclick=()=>{S.srcKind=b.dataset.src;renderSrc()});
-  $$('#srcBox [data-dl]').forEach(b=>b.onclick=()=>{const c=CANVAS[+b.dataset.dl];$('#pTask').value=LANG==='zh'?(ZH[c.title]||c.title):c.title;const[y,m,d]=c.date.split('-');$('#pDueD').value=d;$('#pDueM').value=m;$('#pDueY').value=y;src=k;srcTime=c.time;$$('#srcBox [data-dl]').forEach(x=>x.classList.toggle('on',x===b));toast(k==='lms'?'Filled from your course site':'Filled from your calendar')});
-  $$('#srcBox [data-slot]').forEach(b=>b.onclick=()=>{const f=TT.free[+b.dataset.slot];$('#pStartH').value=f[0].slice(0,2);$('#pStartM').value=f[0].slice(3);$('#pEndH').value=f[1].slice(0,2);$('#pEndM').value=f[1].slice(3);$$('#srcBox [data-slot]').forEach(x=>{x.style.background=x===b?'var(--blue)':'#fff';x.style.color=x===b?'#fff':''});toast('Study window set from your timetable')});
- }
- renderSrc();
- $('#pTask').oninput=()=>{src='manual';srcTime='23:59';$$('#srcBox [data-dl]').forEach(x=>x.classList.remove('on'))};
+ $('#srcBox').innerHTML=`<div class="sub" style="font-size:13.5px">Fill in the task and deadline yourself below. Nothing is connected.</div>`;
  $('#planForm').onsubmit=e=>{e.preventDefault();if(!$('#pTask').value.trim()){toast('Add a study task first');$('#pTask').focus();return}
   const D=$('#pDueD').value,M=$('#pDueM').value,Y=$('#pDueY').value;if((D||M||Y)&&!(D&&M&&Y)){toast('Pick day, month and year');return}
   const start=$('#pStartH').value+':'+$('#pStartM').value,end=$('#pEndH').value+':'+$('#pEndM').value;if(start===end){toast('Start and end can’t be the same');return}
-  S.plan=S.plan||{};Object.assign(S.plan,{task:$('#pTask').value.trim(),goal:$('#pGoal').value.trim(),start,end,deadline:D?Y+'-'+M+'-'+D:'',source:D?src:'manual',dueTime:D?srcTime:'23:59',study:+$('#pStudy').value,brk:+$('#pBrk').value,order:$('#pOrder .on').dataset.v,apps:$$('[name=app]:checked').map(x=>x.value)});toast(isNew?'Plan created':'Plan saved');go('home')};
+  S.plan=S.plan||{};Object.assign(S.plan,{task:$('#pTask').value.trim(),goal:$('#pGoal').value.trim(),start,end,deadline:D?Y+'-'+M+'-'+D:'',dueTime:'23:59',study:+$('#pStudy').value,brk:+$('#pBrk').value,order:$('#pOrder .on').dataset.v,apps:$$('[name=app]:checked').map(x=>x.value)});toast(isNew?'Plan created':'Plan saved');go('home')};
 }
 /* ---------- SAVED (clipboard) ---------- */
 function renderSaved(){
@@ -721,7 +716,7 @@ $('#demoFab').onclick=()=>{sheet(`<h3 style="font-size:22px;margin-bottom:6px">D
  <div class="stack"><button class="btn" data-go="demotiktok">Open TikTok during study time</button><button class="btn ghost" data-go="startfocus">Start a study session</button><button class="btn line" data-go="showwelcome">About this prototype</button><button class="btn line" data-go="reset">Reset demo</button><button class="link" data-close>Close</button></div>`);
  $$('#dLang button').forEach(b=>b.onclick=()=>{if(b.dataset.l!==LANG)setLang(b.dataset.l)});
  $$('#dSpeed button').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.speed;$$('#dSpeed button').forEach(x=>x.classList.toggle('on',x===b));bindRail();startClock()})};
-$('#clock').textContent=hm(S.now%1440);bindRail();document.documentElement.lang=LANG==='zh'?'zh-CN':'en';if(/netlify\.app$/i.test(location.hostname))$('#app').classList.add('badge-safe');let seen=false;try{seen=localStorage.getItem('sfl-welcomed')==='1'}catch(e){}if(seen)go('home');else welcome();trTree(document.body);startClock();
+$('#clock').textContent=hm(S.now%1440);bindRail();document.documentElement.lang=LANG==='zh'?'zh-CN':'en';if(/netlify\.app$/i.test(location.hostname))$('#app').classList.add('badge-safe');let seen=false;try{seen=localStorage.getItem('sfl-welcomed')==='1'}catch(e){}if(seen)go('home');else welcome();trTree(document.body);startClock();initBattery();
 setInterval(()=>{if(S.view!=='feed'&&!S.session){const r=realNow();if(r>S.now%1440){S.now+=r-S.now%1440;$('#clock').textContent=hm(S.now%1440)}}},15000);
 }
 </script>
